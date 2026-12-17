@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>C85 visual notes 2</title>
-<meta name="claude:search" content="Interactive study notes for a university robotics course: fault tolerance, sensors and the DFT, controllers, histogram localization, particle filters, Kalman filters, inertial navigation, state machines, real-time systems, code optimization, path planning and robot learning. Readers drag sliders and press buttons to see each idea work, then try self-test questions. White page with black, yellow and blue diagrams. Also known as a visual textbook or explainer.">
+<meta name="c85" content="Interactive study notes for a university robotics course: fault tolerance, sensors and the DFT, controllers, histogram localization, particle filters, Kalman filters, inertial navigation, state machines, real-time systems, code optimization, path planning and robot learning. Readers drag sliders and press buttons to see each idea work, then try self-test questions. White page with black, yellow and blue diagrams. Also known as a visual textbook or explainer.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Inter:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#141414,#f1f1ee);--dim:light-dark(#5a5a5a,#b0b0aa);--line:light-dark(#dcdcd8,#3a3a38);--soft:light-dark(#f3f3ef,#1e1e1d);--y:#ffd21f;--b:light-dark(#1553d0,#86aeff);--r:light-dark(#cc2229,#ff857f)}
@@ -383,7 +383,6 @@ kcachegrind callgrind.out.NNNN</pre>
 <details><summary>A wide robot follows the shortest visibility-graph path and clips a corner. Give two fixes.</summary><p>Grow every obstacle by the robot's radius before building the graph, so that a path touching a grown corner still leaves room. Or use a Voronoi diagram, which keeps as far from obstacles as possible at the cost of a longer path.</p></details>
 <details><summary>A robot using a vector field stops in a U-shaped dead end. Why, and what could you do?</summary><p>The pull of the goal and the push of the walls cancel, so the total force is zero: a local minimum. Options include adding a small random push, following the wall when stuck, or planning the overall route with a graph and using the field only for nearby obstacles.</p></details>
 <details><summary>Why is training a soccer robot by trial and error on the real field impractical?</summary><p>Random play almost never scores, so rewards are rare and it would take an enormous number of games. Robots are slow, wear out and need resetting. A simulator is fast, but what is learned there only transfers if it matches reality well.</p></details></main>
-<footer class="in" style="padding-block:56px;color:var(--dim);font-size:15px">Student study notes for CSC C85, made by Peter Yoo with Claude. Units 1 to 8 follow the course notes by F. Estrada (2023). Unit 9 is based on lecture topics and standard definitions. All data on this page is simulated.</footer>
 <script>{
 const $=i=>document.getElementById(i),V=i=>+$(i).value,F=(x,d=2)=>x.toFixed(d).replace('-','−'),say=(i,t)=>$(i).textContent=t;
 const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
